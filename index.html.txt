@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIDDO WOOD | Handcrafted Wooden Toys & Birthday Surprises in Sri Lanka</title>
+    <meta name="description" content="KIDDO WOOD: Eco-friendly handcrafted wooden toys, magical birthday surprise packages, and custom commemorative plaques in Sri Lanka.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFDF8',
+                        beige: '#F7EFE5',
+                        woodDark: '#8D5B4C',
+                        woodLight: '#C88A55',
+                        coral: '#FF6B6B',
+                        orange: '#FF9F43',
+                        yellow: '#FECA57',
+                        mint: '#1DD1A1',
+                        sky: '#54A0FF',
+                        lavender: '#A29BFE',
+                    },
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'rainbow': '0 10px 25px -5px rgba(255, 107, 107, 0.15), 0 8px 10px -6px rgba(84, 160, 255, 0.1)',
+                        'rainbow-hover': '0 20px 25px -5px rgba(255, 107, 107, 0.25), 0 10px 10px -5px rgba(84, 160, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(-2deg); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-float-delayed { animation: float-delayed 5s ease-in-out 1s infinite; }
+        
+        /* Scroll Reveal Base State */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hide scrollbar for category pills but keep functionality */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Cart Drawer Transition */
+        #cart-drawer {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #cart-drawer.open {
+            transform: translateX(0);
+        }
+        
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-cream font-body text-woodDark antialiased overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-t-4 border-coral shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <img src="logo.png" alt="KIDDO WOOD Logo" class="h-12 w-auto object-contain transition-transform group-hover:scale-105">
+                    <span class="font-heading font-bold text-2xl text-woodDark tracking-tight hidden sm:block">KIDDO WOOD</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 font-heading font-medium text-lg">
+                    <a href="#store" class="hover:text-coral transition-colors">Shop Toys</a>
+                    <a href="#packages" class="hover:text-sky transition-colors">Packages</a>
+                    <a href="#why-us" class="hover:text-mint transition-colors">Why Us</a>
+                    <a href="mailto:daptoysofficial@gmail.com" class="px-5 py-2.5 bg-woodDark text-white rounded-full hover:bg-woodLight transition-all active:scale-95 shadow-md min-h-[44px] flex items-center">
+                        Contact Us
+                    </a>
+                </nav>
+
+                <!-- Mobile Actions -->
+                <div class="flex items-center gap-4 md:hidden">
+                    <button onclick="toggleCart()" class="relative p-2 hover:bg-beige rounded-full transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-woodDark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-count-mobile" class="absolute top-0 right-0 bg-coral text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center transform scale-0 transition-transform">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 hover:bg-beige rounded-full transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-woodDark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Desktop Cart -->
+                <button onclick="toggleCart()" class="hidden md:flex relative p-2 hover:bg-beige rounded-full transition-colors min-h-[44px] min-w-[44px] items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-woodDark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cart-count-desktop" class="absolute top-0 right-0 bg-coral text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center transform scale-0 transition-transform">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="md:hidden fixed inset-0 z-40 bg-cream transform translate-x-full opacity-0 pointer-events-none">
+            <div class="p-6 flex flex-col h-full">
+                <div class="flex justify-between items-center mb-8">
+                    <img src="logo.png" alt="KIDDO WOOD Logo" class="h-10 w-auto">
+                    <button onclick="toggleMobileMenu()" class="p-2 hover:bg-beige rounded-full min-h-[44px] min-w-[44px] flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-woodDark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-6 font-heading font-medium text-2xl text-woodDark">
+                    <a href="#store" onclick="toggleMobileMenu()" class="hover:text-coral transition-colors py-2">Shop Toys</a>
+                    <a href="#packages" onclick="toggleMobileMenu()" class="hover:text-sky transition-colors py-2">Packages</a>
+                    <a href="#why-us" onclick="toggleMobileMenu()" class="hover:text-mint transition-colors py-2">Why Us</a>
+                    <a href="mailto:daptoysofficial@gmail.com" class="text-coral py-2">Email Us</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative bg-beige overflow-hidden pt-12 pb-20 lg:pt-24 lg:pb-32">
+            <!-- Decorative Floating Elements -->
+            <div class="absolute top-10 left-[-5%] w-32 h-32 lg:w-48 lg:h-48 opacity-20 animate-float">
+                <svg viewBox="0 0 100 100" class="w-full h-full text-coral"><circle cx="50" cy="50" r="40" fill="currentColor"/></svg>
+            </div>
+            <div class="absolute bottom-10 right-[-5%] w-40 h-40 lg:w-64 lg:h-64 opacity-20 animate-float-delayed">
+                <svg viewBox="0 0 100 100" class="w-full h-full text-sky"><circle cx="50" cy="50" r="40" fill="currentColor"/></svg>
+            </div>
+            
+            <!-- Rainbow Arch SVG -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] max-w-4xl opacity-10 pointer-events-none animate-float">
+                <svg viewBox="0 0 400 200" class="w-full h-auto">
+                    <path d="M 20 200 A 180 180 0 0 1 380 200" fill="none" stroke="#FF6B6B" stroke-width="20" />
+                    <path d="M 40 200 A 160 160 0 0 1 360 200" fill="none" stroke="#FF9F43" stroke-width="20" />
+                    <path d="M 60 200 A 140 140 0 0 1 340 200" fill="none" stroke="#FECA57" stroke-width="20" />
+                    <path d="M 80 200 A 120 120 0 0 1 320 200" fill="none" stroke="#1DD1A1" stroke-width="20" />
+                    <path d="M 100 200 A 100 100 0 0 1 300 200" fill="none" stroke="#54A0FF" stroke-width="20" />
+                </svg>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+                <span class="inline-block px-4 py-1.5 mb-6 text-sm font-bold tracking-wide text-woodDark bg-white rounded-full shadow-sm border border-woodLight/20 scroll-reveal">
+                    🌿 Eco-Friendly & Handcrafted in Sri Lanka
+                </span>
+                <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-woodDark leading-tight mb-6 scroll-reveal">
+                    KIDDO WOOD: <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral via-orange to-yellow">Handcrafted Wooden Toys</span>,<br class="hidden md:block"> Birthday Surprises & Custom Plaques!
+                </h1>
+                <p class="text-lg sm:text-xl text-woodDark/80 max-w-2xl mx-auto mb-10 scroll-reveal">
+                    Bringing joy, safety, and magic to your little ones with natural wood, non-toxic paints, and personalized touches.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center scroll-reveal">
+                    <a href="#store" class="px-8 py-4 bg-coral text-white font-heading font-semibold text-lg rounded-full shadow-rainbow hover:shadow-rainbow-hover transform hover:-translate-y-1.5 active:scale-95 transition-all min-h-[44px] flex items-center justify-center gap-2">
+                        Shop Wooden Toys
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    </a>
+                    <a href="#packages" class="px-8 py-4 bg-white text-woodDark border-2 border-woodLight font-heading font-semibold text-lg rounded-full shadow-sm hover:bg-beige transform hover:-translate-y-1.5 active:scale-95 transition-all min-h-[44px] flex items-center justify-center gap-2">
+                        Explore Our Packages
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- E-Commerce Store Section -->
+        <section id="store" class="py-20 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-woodDark mb-4">Our Wooden Toys</h2>
+                    <p class="text-woodDark/70 max-w-xl mx-auto">Safe, durable, and designed to spark imagination. Filter by category to find the perfect gift.</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex gap-3 overflow-x-auto no-scrollbar pb-6 mb-8 scroll-reveal" id="category-filters">
+                    <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2.5 rounded-full font-heading font-medium whitespace-nowrap transition-all min-h-[44px] bg-woodDark text-white shadow-md">All Toys</button>
+                    <button onclick="filterProducts('Montessori')" class="filter-btn px-6 py-2.5 rounded-full font-heading font-medium whitespace-nowrap transition-all min-h-[44px] bg-white text-woodDark border border-woodLight/30 hover:bg-beige">Montessori</button>
+                    <button onclick="filterProducts('Puzzles')" class="filter-btn px-6 py-2.5 rounded-full font-heading font-medium whitespace-nowrap transition-all min-h-[44px] bg-white text-woodDark border border-woodLight/30 hover:bg-beige">Puzzles</button>
+                    <button onclick="filterProducts('Vehicles')" class="filter-btn px-6 py-2.5 rounded-full font-heading font-medium whitespace-nowrap transition-all min-h-[44px] bg-white text-woodDark border border-woodLight/30 hover:bg-beige">Vehicles</button>
+                    <button onclick="filterProducts('Custom Gifts')" class="filter-btn px-6 py-2.5 rounded-full font-heading font-medium whitespace-nowrap transition-all min-h-[44px] bg-white text-woodDark border border-woodLight/30 hover:bg-beige">Custom Gifts</button>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+                    <!-- Products injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Packages Section -->
+        <section id="packages" class="py-20 bg-beige">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 scroll-reveal">
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-woodDark mb-4">Magical Special Packages</h2>
+                    <p class="text-woodDark/70 max-w-xl mx-auto">Make their special day unforgettable with our curated, customizable packages.</p>
+                </div>
+
+                <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Packages injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Parents Love Us & Testimonials -->
+        <section id="why-us" class="py-20 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 scroll-reveal">
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-woodDark mb-4">Why Parents Love KIDDO WOOD</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                    <!-- Feature 1 -->
+                    <div class="bg-white p-8 rounded-3xl border-t-4 border-coral shadow-sm hover:shadow-rainbow-hover transform hover:-translate-y-1.5 transition-all scroll-reveal text-center">
+                        <div class="w-16 h-16 bg-coral/10 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🎨</div>
+                        <h3 class="font-heading font-bold text-xl mb-2">Child-Safe Non-Toxic Paint</h3>
+                        <p class="text-sm text-woodDark/70">Every toy is finished with 100% non-toxic, water-based paints safe for little hands and mouths.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-white p-8 rounded-3xl border-t-4 border-mint shadow-sm hover:shadow-rainbow-hover transform hover:-translate-y-1.5 transition-all scroll-reveal text-center">
+                        <div class="w-16 h-16 bg-mint/10 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🌳</div>
+                        <h3 class="font-heading font-bold text-xl mb-2">Natural Sustainable Wood</h3>
+                        <p class="text-sm text-woodDark/70">Crafted from high-quality, sustainably sourced local wood, sanded perfectly smooth.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-white p-8 rounded-3xl border-t-4 border-sky shadow-sm hover:shadow-rainbow-hover transform hover:-translate-y-1.5 transition-all scroll-reveal text-center">
+                        <div class="w-16 h-16 bg-sky/10 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">✨</div>
+                        <h3 class="font-heading font-bold text-xl mb-2">Custom Name Engraving</h3>
+                        <p class="text-sm text-woodDark/70">Add a personal touch with beautifully laser-engraved names on toys and plaques.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="bg-white p-8 rounded-3xl border-t-4 border-orange shadow-sm hover:shadow-rainbow-hover transform hover:-translate-y-1.5 transition-all scroll-reveal text-center">
+                        <div class="w-16 h-16 bg-orange/10 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🚚</div>
+                        <h3 class="font-heading font-bold text-xl mb-2">Islandwide Delivery</h3>
+                        <p class="text-sm text-woodDark/70">Safe, secure, and carefully packaged delivery right to your doorstep anywhere in Sri Lanka.</p>
+                    </div>
+                </div>
+
+                <!-- Testimonials -->
+                <div class="bg-woodDark rounded-3xl p-8 lg:p-12 text-white scroll-reveal">
+                    <h3 class="font-heading text-2xl font-bold text-center mb-8 text-yellow">What Parents Are Saying</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm">
+                            <p class="italic mb-4 text-cream/90">"The wooden rainbow stacker is absolutely gorgeous! My 3-year-old plays with it every day, and I love that it's safe and eco-friendly. The custom name engraving was a beautiful touch."</p>
+                            <p class="font-heading font-bold text-orange">- Dilini P., Colombo</p>
+                        </div>
+                        <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm">
+                            <p class="italic mb-4 text-cream/90">"We ordered the Birthday Surprise package for our son's 5th birthday. The setup was magical, and the handcrafted wooden gift will be a keepsake forever. Highly recommend!"</p>
+                            <p class="font-heading font-bold text-mint">- Roshan M., Kandy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-woodDark text-cream pt-16 pb-8 border-t-8 border-coral">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <img src="logo.png" alt="KIDDO WOOD Logo" class="h-14 w-auto mb-4 bg-white/10 p-2 rounded-lg">
+                    <p class="text-cream/70 text-sm leading-relaxed mb-4">
+                        Handcrafted with love in Sri Lanka. Bringing sustainable, joyful, and safe wooden toys and memorable experiences to your little ones.
+                    </p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-4 text-yellow">Quick Links</h4>
+                    <ul class="space-y-3 text-cream/80">
+                        <li><a href="#store" class="hover:text-coral transition-colors">Shop Wooden Toys</a></li>
+                        <li><a href="#packages" class="hover:text-coral transition-colors">Special Packages</a></li>
+                        <li><a href="#why-us" class="hover:text-coral transition-colors">Why Choose Us</a></li>
+                        <li><a href="mailto:daptoysofficial@gmail.com" class="hover:text-coral transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-4 text-yellow">Get in Touch</h4>
+                    <p class="text-cream/80 mb-2">Have questions or custom requests?</p>
+                    <a href="mailto:daptoysofficial@gmail.com" class="inline-flex items-center gap-2 text-coral font-semibold hover:text-white transition-colors break-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        daptoysofficial@gmail.com
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-cream/50 text-sm">&copy; 2026 KIDDO WOOD. All rights reserved.</p>
+                <button onclick="toggleOwnerModal()" class="text-cream/30 hover:text-cream/60 text-xs transition-colors flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    Owner: Code Generator Helper
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Drawer -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-cream z-50 transform translate-x-full shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-woodLight/20 flex justify-between items-center bg-beige">
+            <h2 class="font-heading text-2xl font-bold text-woodDark">Your Cart</h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-white rounded-full transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-woodDark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items injected here -->
+            <div class="text-center text-woodDark/60 mt-10">
+                <p>Your cart is empty.</p>
+                <a href="#store" onclick="toggleCart()" class="inline-block mt-4 text-coral font-semibold hover:underline">Start Shopping</a>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-woodLight/20 bg-beige">
+            <div class="flex justify-between items-center mb-4 font-heading text-xl font-bold text-woodDark">
+                <span>Total:</span>
+                <span id="cart-total">Rs. 0</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="w-full py-4 bg-mint text-white font-heading font-bold text-lg rounded-xl shadow-md hover:bg-mint/90 transform active:scale-95 transition-all min-h-[44px] flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.
